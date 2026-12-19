@@ -9,12 +9,12 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/favicon.ico">
 <title>Fruit Classification Using A Convolutional Neural Network – Vlr Mzz</title>
-<meta name="description" content="In this project we build &amp;amp; optimise a Convolutional Neural Network to classify images of fruits, with the goal of helping a grocery retailer enhance &amp;amp; scale their sorting &amp;amp; delivery proces">
+<meta name="description" content="In this project we build &amp; optimise a Convolutional Neural Network to classify images of fruits, with the goal of helping a grocery retailer enhance &amp; scale their sorting &amp; delivery process.">
 <link rel="canonical" href="https://vlrmzz.github.io/2022/01/26/cnn-fruit-classification.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Vlr Mzz">
 <meta property="og:title" content="Fruit Classification Using A Convolutional Neural Network">
-<meta property="og:description" content="In this project we build &amp;amp; optimise a Convolutional Neural Network to classify images of fruits, with the goal of helping a grocery retailer enhance &amp;amp; scale their sorting &amp;amp; delivery proces">
+<meta property="og:description" content="In this project we build &amp; optimise a Convolutional Neural Network to classify images of fruits, with the goal of helping a grocery retailer enhance &amp; scale their sorting &amp; delivery process.">
 <meta property="og:url" content="https://vlrmzz.github.io/2022/01/26/cnn-fruit-classification.html">
 <meta property="og:image" content="https://vlrmzz.github.io/img/og/default.png">
 <meta property="og:image:width" content="1200">
@@ -22,6 +22,7 @@
 <meta property="article:published_time" content="2022-01-26">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@vlraime">
+<link rel="alternate" type="application/atom+xml" title="Vlr Mzz: writing" href="/feed.xml">
 <script src="/assets/site.js" defer></script>
 </head>
 <body>
@@ -893,7 +894,7 @@ orange             0.0      0.0     0.0   0.1    0.0     1.0
 <h2>Transfer Learning With VGG16 <a id="cnn-transfer-learning"></a></h2>
 <h5>Transfer Learning Overview</h5>
 <p>Transfer Learning is an extremely powerful way for us to utilise pre-built, and pre-trained networks, and apply these in a clever way to solve <em>our</em> specific Deep Learning based tasks.  It consists of taking features learned on one problem, and leveraging them on a new, similar problem!</p>
-<p>For image based tasks this often means using all the the <em>pre-learned</em> features from a large network, so all of the convolutional filter values and feature maps, and instead of using it to predict what the network was originally designed for, piggybacking it, and training just the last part for some other task.</p>
+<p>For image based tasks this often means using all the <em>pre-learned</em> features from a large network, so all of the convolutional filter values and feature maps, and instead of using it to predict what the network was originally designed for, piggybacking it, and training just the last part for some other task.</p>
 <p>The hope is, that the features which have already been learned will be good enough to differentiate between our new classes, and we’ll save a whole lot of training time (and be able to utilise a network architecture that has potentially already been optimised).</p>
 <p>For our Fruit Classification task we will be utilising a famous network known as <strong>VGG16</strong>.  This was designed back in 2014, but even by todays standards is a fairly heft network.  It was trained on the famous <em>ImageNet</em> dataset, with over a million images across one thousand different image classes. Everything from goldfish to cauliflowers to bottles of wine, to scuba divers!</p>
 <p><img width="1520" height="866" loading="lazy" decoding="async" alt="alt text" src="/img/posts/vgg16-architecture.png" title="VGG16 Architecture" /></p>
@@ -1091,7 +1092,7 @@ orange             0.0      0.0     0.0   0.0    0.1     1.0
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span><a class="eml" href="/#contact" data-e="em.mp@gnitlusnoc.ia.rlv">Email me</a></span>
+    <span><a class="eml" href="/#contact" data-e="em.mp@gnitlusnoc.ia.rlv" data-keep>Email me</a></span>
     <span><a href="https://github.com/vlrmzz">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/vlrmzzz/">LinkedIn</a> &nbsp; <a href="https://x.com/vlraime">X</a></span>
   </div>
 </footer>

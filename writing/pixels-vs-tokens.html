@@ -73,7 +73,7 @@
   </figure>
 
   <p><strong>The task.</strong> The model sees 4 steps. It must predict the position 4 steps after the last one. Four observations are enough to fix the flight, so this is not a guessing game. The question is whether a model can find the curve, and how much data it needs.</p>
-  <p><strong>The models.</strong> Three models predict the same target with the same loss. They have the same number of parameters to within 0.2&nbsp;% (about 147,000 each), and they train for the same 2,500 steps:</p>
+  <p><strong>The models.</strong> Three models predict the same target with the same loss. They have the same number of parameters to within 0.2% (about 147,000 each), and they train for the same 2,500 steps:</p>
   <ul class="plain">
     <li><strong>pixels</strong>: a small convolutional network that reads the four frames. A convolutional network is made for images. It assumes that pixels near each other belong together.</li>
     <li><strong>tokens</strong>: the same positions as <em>symbols with no meaning</em>. Each column and each row has its own entry in a table. Nothing tells the model that 12 is next to 13. It must discover the order, as the picture model must.</li>
@@ -99,13 +99,13 @@
   </table>
 
   <figure>
-    <img loading="lazy" decoding="async" src="/img/posts/pixels-vs-tokens-curves.png" alt="Test error against the number of training flights for the four models" width="1265" height="841">
+    <img loading="lazy" decoding="async" src="/img/posts/pixels-vs-tokens-curves.png" alt="Test error against the number of training flights for the four models" width="1266" height="841">
     <figcaption>Each model sees the same information. The dashed line is the control: the same pixels with no convolution. It falls back to the token model, with 5.7 times the parameters.</figcaption>
   </figure>
 
   <p>The table says three things.</p>
   <p><strong>Pixels beat tokens at every size.</strong> With 125 flights the difference is 1.47 pixels, a third of the error. So the intuition behind the claim is not empty. With the same information, an image helped more than symbols whose order the model must discover.</p>
-  <p><strong>Numbers beat pixels at every size, and much sooner.</strong> The numeric model is at 2.25 pixels with 125 flights. The picture model does not reach that with 2,000. The numeric model stops at about 2.0 pixels after 250 flights and does not improve. I take this as the floor of the task: each position is rounded to a whole pixel, and the rounding removes information that no model can get back. The numeric model reaches the floor with a twentieth of the data. The other two never reach it.</p>
+  <p><strong>Numbers beat pixels at every size, and much sooner.</strong> The numeric model is at 2.25 pixels with 125 flights. The picture model does not reach that with 1,000, and only passes it at 2,000. The numeric model stops at about 2.0 pixels after 250 flights and does not improve. I take this as the floor of the task: each position is rounded to a whole pixel, and the rounding removes information that no model can get back. The numeric model reaches the floor with a sixteenth of the data. The other two never reach it.</p>
   <p><strong>The advantage of pixels over tokens does not fade.</strong> In pixels, the difference gets smaller with more data: 1.47, 0.62, 0.62, 0.43, 0.31, 0.19. At first I read this as an advantage that fades. That reading is wrong. Both curves approach the same floor, so the difference must get smaller, whatever the cause. Now measure the error above the floor. The token model has 2.14, 1.63, 2.25, 2.20, 2.30 and 2.18 times the error of the picture model: a constant factor of about 2.2 at every size. Two curves that approach a ceiling always get closer. That is not evidence of anything, and I should not have reported it as evidence.</p>
 
   <h3>The controls</h3>
@@ -117,7 +117,7 @@
   <p>That is the complete result in one line. Remove the convolution, and pixels are worth almost nothing more than symbols with no meaning, with 5.7 times the parameters.</p>
 
   <h2>Conclusion</h2>
-  <p>The claim was that high-bandwidth sensory data lets a model discover structure, and a compact symbolic encoding does not. In a world where the two carry the same information, the most compact encoding won, with a twentieth of the data.</p>
+  <p>The claim was that high-bandwidth sensory data lets a model discover structure, and a compact symbolic encoding does not. In a world where the two carry the same information, the most compact encoding won, with a sixteenth of the data.</p>
   <p>The control gives the sharper finding. Pixels beat tokens by a factor of about 2.2 in error above the floor, at every training size. All of that advantage disappears when the convolution is removed. The images are the same and the information is the same. With no architecture made for space, the result falls back to the token model.</p>
   <p>So the advantage was never in the pixels. It was in the fit between the representation and the thing that reads it. The three representations differ in one respect: how much of the order of positions they make available, and to what.</p>
   <ul class="plain">
@@ -160,7 +160,7 @@ python viz.py                      # the figures and the table</code></pre>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span><a class="eml" href="/#contact" data-e="em.mp@gnitlusnoc.ia.rlv">Email me</a></span>
+    <span><a class="eml" href="/#contact" data-e="em.mp@gnitlusnoc.ia.rlv" data-keep>Email me</a></span>
     <span><a href="https://github.com/vlrmzz">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/vlrmzzz/">LinkedIn</a> &nbsp; <a href="https://x.com/vlraime">X</a></span>
   </div>
 </footer>

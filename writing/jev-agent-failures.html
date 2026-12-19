@@ -9,12 +9,12 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/favicon.ico">
 <title>Agent failure attribution: can a decision model find the step that went wrong? – Vlr Mzz</title>
-<meta name="description" content="A benchmark of Jev, TypeSafe's decision model, on failed AI-agent runs: which step went wrong, which agent, which kind of failure. Measured on 257 human-labelled runs, against published results and against a frontier model, for $0.44 in total.">
+<meta name="description" content="A benchmark of Jev, TypeSafe's decision model, on failed AI-agent runs: which step went wrong, which agent, which kind of failure. Measured on 257 human-labelled runs, against published results and against a frontier model, for $0.44 in Jev API calls.">
 <link rel="canonical" href="https://vlrmzz.github.io/writing/jev-agent-failures.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Vlr Mzz">
 <meta property="og:title" content="Agent failure attribution: can a decision model find the step that went wrong?">
-<meta property="og:description" content="A benchmark of Jev, TypeSafe's decision model, on failed AI-agent runs: which step went wrong, which agent, which kind of failure. Measured on 257 human-labelled runs, against published results and against a frontier model, for $0.44 in total.">
+<meta property="og:description" content="A benchmark of Jev, TypeSafe's decision model, on failed AI-agent runs: which step went wrong, which agent, which kind of failure. Measured on 257 human-labelled runs, against published results and against a frontier model, for $0.44 in Jev API calls.">
 <meta property="og:url" content="https://vlrmzz.github.io/writing/jev-agent-failures.html">
 <meta property="og:image" content="https://vlrmzz.github.io/img/og/jev-agent-failures.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@vlraime">
 <link rel="alternate" type="application/atom+xml" title="Vlr Mzz: writing" href="/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Agent failure attribution: can a decision model find the step that went wrong?", "description": "A benchmark of Jev, TypeSafe's decision model, on failed AI-agent runs: which step went wrong, which agent, which kind of failure. Measured on 257 human-labelled runs, against published results and against a frontier model, for $0.44 in total.", "datePublished": "2026-10-06", "url": "https://vlrmzz.github.io/writing/jev-agent-failures.html", "image": "https://vlrmzz.github.io/img/og/jev-agent-failures.png", "author": {"@type": "Person", "name": "Vlr Mzz", "url": "https://vlrmzz.github.io/about/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Agent failure attribution: can a decision model find the step that went wrong?", "description": "A benchmark of Jev, TypeSafe's decision model, on failed AI-agent runs: which step went wrong, which agent, which kind of failure. Measured on 257 human-labelled runs, against published results and against a frontier model, for $0.44 in Jev API calls.", "datePublished": "2026-10-06", "url": "https://vlrmzz.github.io/writing/jev-agent-failures.html", "image": "https://vlrmzz.github.io/img/og/jev-agent-failures.png", "author": {"@type": "Person", "name": "Vlr Mzz", "url": "https://vlrmzz.github.io/about/"}}</script>
 <script src="/assets/site.js" defer></script>
 </head>
 <body>
@@ -83,7 +83,7 @@
 
   <h3>Jev</h3>
   <p>Jev is a decision model from TypeSafe. A request has a state and a map of typed questions. A <em>choice</em> question returns the chosen option and a probability for each option. A <em>noul</em> question returns the probability of yes. The model reads at most 32,000 tokens per request.</p>
-  <p>I called it through its API, model <code>jev-1.13.0</code>. The list price is $0.042 per million input tokens. Everything in this post cost $0.44.</p>
+  <p>I called it through its API, model <code>jev-1.13.0</code>. The list price is $0.042 per million input tokens. All the Jev calls in this post cost $0.44.</p>
   <p>For each run, the state held the task, the policy if any, and the steps as a list of <code>{step, who, content}</code> objects. The step question was a choice over all step ids. The agent question was a choice over the agent names. The category question was a choice over the 9 categories. When a run did not fit, I cut every step to the same maximum length, the largest that fit. This affected 33 of the 257 runs.</p>
 
   <h3>The comparators</h3>
@@ -113,9 +113,9 @@
   <p>Four things stand out.</p>
   <ul class="plain">
     <li><strong>Short runs go well, long runs do not.</strong> Jev named the right step in 94 of the 224 runs that fit in its window. It named the right step in 1 of the 33 runs that I had to cut.</li>
-    <li><strong>The category does not work.</strong> On the tau-bench runs, Jev matched the human category in 2 of 29. It answered &ldquo;instruction/plan adherence failure&rdquo; for 24 of them. Always answering the most common category would give 28 percent.</li>
-    <li><strong>The agent is mixed.</strong> On the generated teams, with many agents to choose from, Jev reached 61 percent. On Magentic-One it over-blamed the orchestrator, and on the Who&amp;When set it did worse than always naming the most common agent (38 against 57 percent).</li>
-    <li><strong>The confidence is informative.</strong> When Jev gave its step answer a probability of 0.7 or more, it was right in 58 percent of those runs. Below 0.3, in 15 percent.</li>
+    <li><strong>The category does not work.</strong> On the tau-bench runs, Jev matched the human category in 2 of 29. It answered &ldquo;instruction/plan adherence failure&rdquo; for 24 of them. Always answering the most common category would give 28%.</li>
+    <li><strong>The agent is mixed.</strong> On the generated teams, with many agents to choose from, Jev reached 61%. On Magentic-One it over-blamed the orchestrator, and on the Who&amp;When set it did worse than always naming the most common agent (38% against 57%).</li>
+    <li><strong>The confidence is informative.</strong> When Jev gave its step answer a probability of 0.7 or more, it was right in 58% of those runs (42 of 73). Below 0.3, in 15% (5 of 34).</li>
   </ul>
 
   <h3>2. Published results from stronger models</h3>
@@ -132,7 +132,7 @@
       <tr><td>Magentic-One: agent</td><td>&ndash;</td><td>&ndash;</td><td>71.2%</td><td>57%</td></tr>
     </tbody>
   </table>
-  <p>The Who&amp;When paper (2025) reports GPT-4o with three methods, without the correct answer. The best method gets 16.6 percent on the step and 51.1 percent on the agent for the generated teams. For Magentic-One it gets 8.8 and 53.4 percent. Jev, untuned, gets 50 and 61 percent on the generated teams, and 21 and 38 percent on Magentic-One.</p>
+  <p>The Who&amp;When paper (2025) reports GPT-4o with three methods, without the correct answer. The best method gets 16.6% on the step and 51.1% on the agent for the generated teams. For Magentic-One it gets 8.8% and 53.4%. Jev, untuned, gets 50% and 61% on the generated teams, and 21% and 38% on Magentic-One.</p>
   <p>These comparisons are loose, for three reasons. The AgentRx paper's tau-bench set has 39 runs and the public set has 29, so they are not the same runs. The Who&amp;When results are from 2025 and use GPT-4o, an older model than the GPT-5 and o3 in the AgentRx paper. And both datasets are public. It is possible that Jev saw them in training. I cannot check that.</p>
 
   <h3>3. Tuning</h3>
@@ -165,12 +165,12 @@
     </tbody>
   </table>
 
-  <p>On the step, the two results are almost the same. The difference is 6 runs in 130, which chance can produce at this sample size. Both were right on 43 runs, only Claude on 17, only Jev on 11, and neither on 59. They chose the same step in 64 runs. Claude is clearly better where reading matters: on long runs, on the multi-agent runs, and on the category. On the short generated-team runs, Jev was slightly ahead (56 against 52 percent).</p>
+  <p>On the step, the two results are almost the same. The difference is 6 runs in 130, which chance can produce at this sample size. Both were right on 43 runs, only Claude on 17, only Jev on 11, and neither on 59. They chose the same step in 64 runs. Claude is clearly better where reading matters: on long runs, on the multi-agent runs, and on the category. On the short generated-team runs, Jev was slightly ahead (56% against 52%).</p>
   <p>Even the frontier model matches the human step in less than half of the runs. Part of that is real error. Part of it is probably disagreement on which step is the decisive one. Each run has one annotation, so I cannot separate the two.</p>
 
   <figure>
     <img loading="lazy" decoding="async" src="/img/posts/agent-trace-failures-confidence.png" alt="Two bar charts. For Jev and for Claude, the share of correct step answers rises with the confidence the model gave its own answer. Jev goes from 6 percent to 73 percent; Claude from 31 percent to 80 percent." width="1168" height="544">
-    <figcaption>Confidence means something for both. When Jev gave its answer a probability of 0.7 or more, it was right in 30 of 41 runs. Below 0.3, in 1 of 16.</figcaption>
+    <figcaption>Confidence means something for both. On the 130 held-out runs, when Jev gave its answer a probability of 0.7 or more, it was right in 30 of 41 runs (73%); below 0.3, in 1 of 16 (6%). Across all 257 runs, the corresponding figures were 58% and 15%.</figcaption>
   </figure>
 
   <p>Cost and speed are the other difference. Jev scored the 130 runs for approximately $0.05, in less than 1 second each. Claude used approximately 2.5 million tokens, in batches that took minutes.</p>
@@ -192,16 +192,16 @@
   </figure>
 
   <p>One independent check exists. After this run, Amazon published <a href="https://github.com/amazon-agi/tau2-bench-verified">tau2-bench-verified</a> and Sierra revised its own tasks. Of the 67 runs the reader marked as &ldquo;task definition is wrong&rdquo;, 60 are on a task that one of the two later changed. Of the 19 runs it marked as the agent's fault, 10 are. The reader did not see the corrections.</p>
-  <p>Then Jev scored each run against the 8 patterns, with the policy, the customer's script and the grader's expectation in the state. It chose the same pattern as the reader in 92 of 159 runs (58 percent; the most common pattern alone gives 31 percent). For the largest pattern, a yes/no question found 44 of the 49 runs, with 64 flags in total.</p>
+  <p>Then Jev scored each run against the 8 patterns, with the policy, the customer's script and the grader's expectation in the state. It chose the same pattern as the reader in 92 of 159 runs (58%; the most common pattern alone gives 31%). For the largest pattern, a yes/no question found 44 of the 49 runs, with 64 flags in total.</p>
   <p>When Jev gave its answer a probability of 0.9 or more, it agreed with the reader in 9 of 9 runs. Below 0.5, it agreed in 24 of 63. For the question &ldquo;whose fault&rdquo;, Jev agreed with the reader in 130 of 159 runs. But &ldquo;always answer benchmark&rdquo; would agree in 128. That single verdict adds nothing. This part compares Jev with a model's labels, not with people; it shows the shape of a use, not a measured accuracy.</p>
 
   <h2>Conclusion</h2>
   <p>Three of the four expectations held, and one did not.</p>
   <ul class="plain">
-    <li>Jev finds the failing step far above chance and the most-common-step baseline. On runs that fit in its window, it is approximately level with a frontier model: 54 against 60 correct of 130. I expected a larger gap.</li>
-    <li>Its confidence is informative. The confident third of its answers is right approximately 3 times in 4. The least confident answers are almost always wrong.</li>
+    <li>Jev finds the failing step far above chance and the most-common-step baseline. On the 119 held-out runs that fit in its window, it is almost level with a frontier model: 54 against 56 correct (54 against 60 across all 130 held-out runs, which include 11 long runs). I expected a larger gap.</li>
+    <li>Its confidence is informative. Answers at 0.7 or above were right 58% of the time across all 257 runs (and 30 of 41 on the held-out half). The least confident answers are almost always wrong.</li>
     <li>Long runs and multi-agent runs are its weak point. It found no step in 11 long held-out runs; Claude found 4. Windows did not fix this.</li>
-    <li>It cannot name the kind of failure. After tuning it reaches 31 percent on 42 runs, level with a plain GPT-5 judge in the AgentRx paper and well below that paper's method.</li>
+    <li>It cannot name the kind of failure. After tuning it reaches 31% on 42 runs, level with a plain GPT-5 judge in the AgentRx paper and well below that paper's method.</li>
   </ul>
   <p>So for this task Jev is a triage tool, not a judge. You run it over every failed run for cents. It says &ldquo;look at step 17&rdquo; with a probability. The confident answers are mostly right, and the rest go to a person or a stronger model. It does not tell you what kind of failure you have, and it does not handle runs longer than its window.</p>
 
@@ -241,7 +241,7 @@ python figures.py              # the four figures</code></pre>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span><a class="eml" href="/#contact" data-e="em.mp@gnitlusnoc.ia.rlv">Email me</a></span>
+    <span><a class="eml" href="/#contact" data-e="em.mp@gnitlusnoc.ia.rlv" data-keep>Email me</a></span>
     <span><a href="https://github.com/vlrmzz">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/vlrmzzz/">LinkedIn</a> &nbsp; <a href="https://x.com/vlraime">X</a></span>
   </div>
 </footer>

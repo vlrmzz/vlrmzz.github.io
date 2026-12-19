@@ -54,7 +54,7 @@ main { padding-bottom: 3rem; }
 /* headings */
 h1 { font-family: var(--serif); font-size: 2.8rem; line-height: 1.08; font-weight: 400; letter-spacing: -0.015em; margin: 0 0 1.15rem; }
 h2 { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; line-height: 1.25; margin: 3.25rem 0 1.1rem; letter-spacing: -0.01em; }
-h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; line-height: 1.22; margin: 0 0 0.45rem; letter-spacing: -0.008em; }
+h3, .entries h2 { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; line-height: 1.22; margin: 0 0 0.45rem; letter-spacing: -0.008em; }
 h1 a, h2 a, h3 a { color: inherit; text-decoration: none; }
 h1 a:hover, h2 a:hover, h3 a:hover { color: var(--accent); }
 p { margin: 0 0 1rem; }
@@ -96,22 +96,19 @@ main ul.plain li { margin-bottom: 0.7rem; }
 main figure { margin: 2rem 0; }
 main figure img { border: 1px solid var(--rule); border-radius: 8px; }
 main figcaption { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); margin-top: 0.6rem; }
-.fig-placeholder { display: flex; align-items: center; justify-content: center; min-height: 12rem; background: var(--soft); border: 1px dashed var(--rule); border-radius: 8px; color: var(--muted); font-size: 0.9375rem; text-align: center; padding: 1.5rem; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 code { font-family: var(--mono); font-size: 0.875em; background: var(--soft); padding: 0.15em 0.35em; border-radius: 3px; }
 pre { background: var(--soft); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.25rem; overflow-x: auto; }
 pre code { background: none; padding: 0; font-size: 0.8438rem; line-height: 1.55; }
 blockquote { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 2px solid var(--rule); color: var(--muted); }
 .back { margin-top: 3.5rem; font-family: var(--mono); font-size: 0.8125rem; }
-.todo { background: var(--soft); border: 1px dashed var(--rule); border-left: 2px solid var(--accent); padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; color: var(--muted); font-size: 0.9375rem; margin: 1.25rem 0; }
 
-/* experience list */
+/* experience and grants list */
 .roles { list-style: none; margin: 0 0 1.5rem; padding: 0; }
-.roles li { padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+.roles li { padding: 0.55rem 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .roles li:last-child { border-bottom: 0; }
 .roles .role { font-weight: 500; }
-.roles .when { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); }
-.roles .what { color: var(--muted); font-size: 0.9375rem; }
-.roles .what::before { content: "\2014"; margin: 0 0.4em; }
+.roles .when { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); flex-shrink: 0; }
 
 .site-footer { border-top: 1px solid var(--rule); margin-top: 4.5rem; }
 .site-footer .wrap { padding-top: 1.9rem; padding-bottom: 3rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1.5rem; color: var(--muted); font-family: var(--mono); font-size: 0.8125rem; }
@@ -123,17 +120,10 @@ blockquote { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 2px solid var
   .site-nav { gap: 1.1rem; }
   h1 { font-size: 2.1rem; }
   h2 { font-size: 1.45rem; }
-  h3 { font-size: 1.2rem; }
+  h3, .entries h2 { font-size: 1.2rem; }
 }
 
-/* engagements: one firm, clients beneath it */
-.firm { margin: 0 0 1.75rem; }
-.firm-name { font-weight: 600; margin: 0 0 0.15rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-.firm-role { color: var(--muted); font-size: 0.9375rem; margin: 0 0 0.75rem; }
-.firm .roles { margin: 0; padding-left: 1.1rem; border-left: 2px solid var(--rule); }
-.firm .roles li { padding: 0.55rem 0 0.55rem 0; }
-
-/* work page as a cv: entries with a dated head, engagements indented beneath the firm */
+/* structured print/document layout */
 .cv .facts { margin-bottom: 1rem; }
 .cv-entry { margin: 0 0 2.1rem; }
 .cv-head { font-weight: 600; margin: 0 0 0.15rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
@@ -146,14 +136,6 @@ blockquote { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 2px solid var
 .cv ul.plain { margin: 0 0 0.5rem; font-size: 0.9688rem; }
 .cv ul.plain li { margin-bottom: 0.3rem; }
 .cv-more { font-family: var(--mono); font-size: 0.8125rem; margin: 0; }
-.cv .roles li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-
-/* consulting: situation -> engagement */
-.situations { margin: 0 0 1rem; }
-.situations dt { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; line-height: 1.3; margin: 1.6rem 0 0.4rem; letter-spacing: -0.008em; }
-.situations dt:first-child { margin-top: 0; }
-.situations dd { margin: 0 0 0 0; color: var(--muted); font-size: 0.9875rem; }
-.situations dd a { font-family: var(--mono); font-size: 0.8125rem; white-space: nowrap; }
 
 /* tables in long-form posts */
 main table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.9375rem; }
@@ -177,13 +159,13 @@ main pre { max-width: 100%; }
 /* email addresses are stored reversed in the source; without JavaScript this shows them the right way round */
 .rev { unicode-bidi: bidi-override; direction: rtl; }
 
-/* print: used by the private resume (private/make-pdf.sh), which is kept off the site */
+/* print layout */
 .print-only { display: none; }
 @media print {
   @page { size: A4; margin: 14mm 16mm; }
   :root { --paper: #fff; --surface: #fff; --ink: #111; --muted: #555; --rule: #d6d6d6; --accent: #1F5C46; --soft: #fff; }
   body { font-size: 9.4pt; line-height: 1.42; }
-  .site-header, .site-footer, .todo, .back, .screen-only, .cv .page-title, .cv-more { display: none; }
+  .site-header, .site-footer, .back, .screen-only, .cv .page-title, .cv-more { display: none; }
   .print-only { display: block; }
   span.print-only { display: inline; }
   .wrap { max-width: none; padding: 0; }

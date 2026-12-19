@@ -9,12 +9,12 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/favicon.ico">
 <title>Quantifying Sales Uplift With Causal Impact Analysis – Vlr Mzz</title>
-<meta name="description" content="In this project we use Causal Impact Analysis to analyse &amp;amp; understand the sales uplift of customers that joined the new &quot;Delivery Club&quot; campaign!.">
+<meta name="description" content="In this project we use Causal Impact Analysis to analyse &amp; understand the sales uplift of customers that joined the new &quot;Delivery Club&quot; campaign!">
 <link rel="canonical" href="https://vlrmzz.github.io/2022/01/23/causal-impact.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Vlr Mzz">
 <meta property="og:title" content="Quantifying Sales Uplift With Causal Impact Analysis">
-<meta property="og:description" content="In this project we use Causal Impact Analysis to analyse &amp;amp; understand the sales uplift of customers that joined the new &quot;Delivery Club&quot; campaign!.">
+<meta property="og:description" content="In this project we use Causal Impact Analysis to analyse &amp; understand the sales uplift of customers that joined the new &quot;Delivery Club&quot; campaign!">
 <meta property="og:url" content="https://vlrmzz.github.io/2022/01/23/causal-impact.html">
 <meta property="og:image" content="https://vlrmzz.github.io/img/og/default.png">
 <meta property="og:image:width" content="1200">
@@ -22,6 +22,7 @@
 <meta property="article:published_time" content="2022-01-23">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@vlraime">
+<link rel="alternate" type="application/atom+xml" title="Vlr Mzz: writing" href="/feed.xml">
 <script src="/assets/site.js" defer></script>
 </head>
 <body>
@@ -95,7 +96,7 @@
 <h5>How It Works</h5>
 <p>Causal Impact is a time-series technique, originally developed by Google.</p>
 <p>It estimates what <em>would have happened</em> (known as a "counterfactual") by applying a model to <em>comparable data</em> in a pre-period and projecting this model onto that data in a post-period. The difference between the actual data and the counterfactual in the post-period, is the estimated impact of the event.</p>
-<p>The <em>comparable data</em> that we pass in can be a control group, another set of related data, or even multiple sets of related data - but for this approach to work robustly &amp; reliably, this additional data must must adhere to several rules:</p>
+<p>The <em>comparable data</em> that we pass in can be a control group, another set of related data, or even multiple sets of related data - but for this approach to work robustly &amp; reliably, this additional data must adhere to several rules:</p>
 <p>It must not be affected by the event that we’re measuring, but it must be predictive of our output, or have some relationship with our initial time-series data.</p>
 <p>So, in the case of randomised experiment, we could use the control group as our additional set of data.</p>
 <p>In the case where we don't have a control group, we need to find other sets of data that meet the aforementoined rules. These must not be affected by the event, but they should have some relationship or correlation with the time-series data we’re measuring.  If we were measuring stock prices, perhaps we could use other stocks that are in a similar industry to us.  If we were measuring the sales of a certain section of the grocery store, say health and beauty products, perhaps our second time-series could be the sales of another non-food category in the store.</p>
@@ -293,7 +294,7 @@ significant.
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span><a class="eml" href="/#contact" data-e="em.mp@gnitlusnoc.ia.rlv">Email me</a></span>
+    <span><a class="eml" href="/#contact" data-e="em.mp@gnitlusnoc.ia.rlv" data-keep>Email me</a></span>
     <span><a href="https://github.com/vlrmzz">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/vlrmzzz/">LinkedIn</a> &nbsp; <a href="https://x.com/vlraime">X</a></span>
   </div>
 </footer>

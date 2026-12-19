@@ -45,30 +45,30 @@
   <p class="post-meta"><time datetime="2026-10-02">2 October 2026</time> &middot; Confident and wrong: three training methods in a toy security-alert world</p>
   <p class="post-meta"><a href="https://colab.research.google.com/github/vlrmzz/ai-claims-experiments/blob/main/confident-and-wrong/confident_and_wrong.ipynb">Run it in Colab</a> &middot; <a href="https://github.com/vlrmzz/ai-claims-experiments/tree/main/confident-and-wrong">Code on GitHub</a></p>
 
-  <p class="lede">Some AI models do not write text. You give them a text and a list of possible answers, and they give back a probability for each answer. The promise is that you can rely on that probability: let the model act when it says 95&nbsp;%, send the case to a person when it says 60&nbsp;%. I built a small model of this kind for sorting security alerts and tested where that reliability comes from. The way the model was trained mattered far less than its makers suggest. What mattered was how much data it had seen and whether the input looked like that data. On logs it could not read, it was right 26&nbsp;% of the time and still 52&nbsp;% sure.</p>
+  <p class="lede">Some AI models do not write text. You give them a text and a list of possible answers, and they give back a probability for each answer. The promise is that you can rely on that probability: let the model act when it says 95%, send the case to a person when it says 60%. I built a small model of this kind for sorting security alerts and tested where that reliability comes from. The way the model was trained mattered far less than its makers suggest. What mattered was how much data it had seen and whether the input looked like that data. On logs it could not read, it was right 26% of the time and still 52% sure.</p>
 
   <h2>The claim</h2>
   <p>Many steps in an AI system are decisions, not writing: which team gets this support ticket, whether this message is an attack, what kind of alert this is. The usual way to make them is to ask a chatbot-style model and read its reply. That is slow and costly for what is really a multiple-choice question.</p>
-  <p>A <em>decision model</em> is built for the multiple-choice question. It takes a text and a list of options and returns one probability per option, in a single step. In September 2026 the company TypeSafe launched one called Jev, available only through its paid service. Shortly afterwards Nandakishor M released <a href="https://github.com/NandhaKishorM/laya">Laya</a>, a free and open one, which collected about 29,500 stars on GitHub in two weeks. This post examines the open one in a toy world. I did a test of Jev on real agent failures in a second post, <a href="/writing/jev-agent-failures.html">Can a decision model find where an agent failed?</a></p>
+  <p>A <em>decision model</em> is built for the multiple-choice question. It takes a text and a list of options and returns one probability per option, in a single step. In September 2026 the company TypeSafe launched one called Jev, available only through its paid service. Shortly afterwards Nandakishor M released <a href="https://github.com/NandhaKishorM/laya">Laya</a>, a free and open one, which collected about 29,500 stars on GitHub in two weeks. This post examines the open one in a toy world. I did a test of Jev on real agent failures in a second post, <a href="/writing/jev-agent-failures.html">Agent failure attribution: can a decision model find the step that went wrong?</a></p>
   <p>Two words carry the rest of this post.</p>
   <ul class="plain">
     <li><strong>Confidence</strong> is the probability the model gives to the answer it picked.</li>
-    <li>A model is <strong>calibrated</strong> when its confidence matches how often it is right. Of all the answers it gives with 80&nbsp;% confidence, about 80&nbsp;% should be correct. A model that says 99&nbsp;% and is right 80&nbsp;% of the time is <em>over-confident</em>.</li>
+    <li>A model is <strong>calibrated</strong> when its confidence matches how often it is right. Of all the answers it gives with 80% confidence, about 80% should be correct. A model that says 99% and is right 80% of the time is <em>over-confident</em>.</li>
   </ul>
-  <p>Calibration is what makes a rule like &ldquo;act automatically above 90&nbsp;%&rdquo; safe. Without it, the number is decoration.</p>
+  <p>Calibration is what makes a rule like &ldquo;act automatically above 90%&rdquo; safe. Without it, the number is decoration.</p>
   <p>Laya's author says its calibration comes from the way it is trained. Training works like this: the model answers many examples, a formula gives each answer a score, and the model is adjusted to score higher. I will call that formula the <em>reward</em>. The standard reward is called <em>cross-entropy</em>. The author argues that cross-entropy makes a model over-confident, and that Laya avoids this with a different training method, called RLCD. Laya's documentation draws the practical conclusion: because of that training, its &ldquo;confidence scores are statistically meaningful&rdquo;.</p>
   <p>That is a claim about a reward, and a reward can be tested on a small model.</p>
 
   <h2>Hypothesis</h2>
-  <p>First, what makes a reward good for calibration. Suppose an answer is truly 70&nbsp;% likely to be right, and the model has to report a probability.</p>
+  <p>First, what makes a reward good for calibration. Suppose an answer is truly 70% likely to be right, and the model has to report a probability.</p>
   <ul class="plain">
-    <li>If the reward is <em>one point for a right answer</em>, the model does best by always claiming 100&nbsp;%. Claiming more never costs anything.</li>
-    <li>A better reward punishes a wrong answer more the surer the model was. With the right formula, the model's average reward is highest when it reports exactly 70&nbsp;%. Statisticians call such a formula a <em>proper scoring rule</em>. Put simply, it is a reward that pays for honesty.</li>
+    <li>If the reward is <em>one point for a right answer</em>, the model does best by always claiming 100%. Claiming more never costs anything.</li>
+    <li>A better reward punishes a wrong answer more the surer the model was. With the right formula, the model's average reward is highest when it reports exactly 70%. Statisticians call such a formula a <em>proper scoring rule</em>. Put simply, it is a reward that pays for honesty.</li>
   </ul>
 
   <figure>
     <img src="/img/posts/confident-and-wrong-scoring-rules.svg" alt="Average reward against reported probability when the truth is 70 percent: one point for a right answer peaks at 100 percent, the log score and the spherical score peak at 70 percent" width="1280" height="636">
-    <figcaption>The average reward for each probability the model could report, when the truth is 70&nbsp;%. Only the two on the right reward the honest answer.</figcaption>
+    <figcaption>The average reward for each probability the model could report, when the truth is 70%. Only the two on the right reward the honest answer.</figcaption>
   </figure>
 
   <p>The middle panel, the log score, is cross-entropy under another name. Laya's reward is the log score plus half of the spherical score in the right panel. Both pay for honesty, so I doubted that the choice between them decides anything. My two predictions:</p>
@@ -110,17 +110,17 @@
   <ul class="plain">
     <li>An alert is a <em>session</em>: between 4 and 10 log events, such as <code>login_fail</code>, <code>port_probe</code>, <code>sql_error</code> or <code>large_upload</code>. There are 30 kinds of event.</li>
     <li>Each session belongs to one of 12 <em>classes</em>: normal activity, called benign, or one of 11 kinds of attack.</li>
-    <li>Every class produces ordinary events most of the time. About 30&nbsp;% of the time it produces an event typical of that class: failed logins for password guessing, probes for a port scan.</li>
+    <li>Every class produces ordinary events most of the time. About 30% of the time it produces an event typical of that class: failed logins for password guessing, probes for a port scan.</li>
     <li>Some attacks look alike on purpose. <em>Brute force</em>, guessing passwords, and <em>credential stuffing</em>, trying stolen passwords, both produce failed logins.</li>
   </ul>
-  <p>Because I wrote the program that generates the sessions, I can calculate the exact probability of each class for any session. A short, ambiguous session has an honest answer that is well below 100&nbsp;%.</p>
+  <p>Because I wrote the program that generates the sessions, I can calculate the exact probability of each class for any session. A short, ambiguous session has an honest answer that is well below 100%.</p>
 
   <figure>
     <img loading="lazy" decoding="async" src="/img/posts/confident-and-wrong-world.svg" alt="An example session of five events and the exact probability of each of four offered classes: brute force 0.63, credential stuffing 0.34, phishing 0.00, benign 0.02" width="1280" height="428">
-    <figcaption>Two failed logins among ordinary activity. An ideal model would say 63&nbsp;% brute force, and no more.</figcaption>
+    <figcaption>Two failed logins among ordinary activity. An ideal model would say 63% brute force, and no more.</figcaption>
   </figure>
 
-  <p>Each question offers the true class and a few wrong ones, in random order. With 4 options, even an ideal model is right only 84.7&nbsp;% of the time, because the remaining sessions are truly ambiguous. That is the best possible accuracy in this world.</p>
+  <p>Each question offers the true class and a few wrong ones, in random order. With 4 options, even an ideal model is right only 84.7% of the time, because the remaining sessions are truly ambiguous. That is the best possible accuracy in this world.</p>
   <p>The sessions are invented. Nothing here comes from real logs. The security setting is there because it makes the stakes easy to see: a confident wrong answer is either an attack filed as harmless or an analyst's morning spent on nothing.</p>
 
   <h3>Three ways to train it</h3>
@@ -143,8 +143,8 @@
   <ul class="plain">
     <li><strong>Like training</strong>: 4 options, the same kind of sessions.</li>
     <li><strong>8 options and 12 options</strong>: more than the model ever saw in training, where it had 2 to 6.</li>
-    <li><strong>Unreadable log format</strong>: the same sessions, but every event is written with a symbol the model has never seen, as if the logs came from an unfamiliar system. The model cannot read them, so the honest answer is 25&nbsp;% for each of 4 options.</li>
-    <li><strong>90&nbsp;% benign traffic</strong>: in training, all 12 classes were equally common. Here nine sessions in ten are benign, which is closer to what a real queue looks like.</li>
+    <li><strong>Unreadable log format</strong>: the same sessions, but every event is written with a symbol the model has never seen, as if the logs came from an unfamiliar system. The model cannot read them, so the honest answer is 25% for each of 4 options.</li>
+    <li><strong>90% benign traffic</strong>: in training, all 12 classes were equally common. Here nine sessions in ten are benign, which is closer to what a real queue looks like.</li>
   </ul>
 
   <h2>Experiment</h2>
@@ -167,9 +167,9 @@
     <figcaption>The shaded band is the spread between the 3 runs. The grey line is the best achievable.</figcaption>
   </figure>
 
-  <p><strong>Cross-entropy and Laya's method give the same result.</strong> With 16,000 sessions or more, both reach the best achievable value: their confidence is the true probability, give or take chance. With 1,000 sessions both are badly over-confident, 97&nbsp;% sure and 77&nbsp;% right. A small model shown the same few examples many times ends up memorising them instead of learning the pattern, and a model that has memorised its examples is sure of everything.</p>
+  <p><strong>Cross-entropy and Laya's method give the same result.</strong> With 16,000 sessions or more, both reach the best achievable value: their confidence is the true probability, give or take chance. With 1,000 sessions both are badly over-confident, 97% sure and 77% right. A small model shown the same few examples many times ends up memorising them instead of learning the pattern, and a model that has memorised its examples is sure of everything.</p>
   <p>So the amount of data changes the calibration error twenty-fold. The choice between these two rewards changes nothing at three of the four sizes. At 4,000 sessions Laya's method is somewhat better, 0.108 against 0.152. My guess is that its random changes slow the memorising down a little. I did not test that, and 0.108 is still ten times the best achievable.</p>
-  <p><strong>One point if right never becomes calibrated.</strong> That model is 99&nbsp;% confident at every size, and its error stays at 0.15 however much data it sees. Its accuracy is as good as the others', 84.2&nbsp;%. It knows the answer as well as they do and has learned to overclaim, as the figure in the hypothesis predicted.</p>
+  <p><strong>One point if right never becomes calibrated.</strong> That model is 99% confident at every size, and its error stays at 0.15 however much data it sees. Its accuracy is as good as the others', 84.2%. It knows the answer as well as they do and has learned to overclaim, as the figure in the hypothesis predicted.</p>
   <p>The first prediction holds. A reward that pays for honesty is needed. Laya's method is one way to get it, and ordinary cross-entropy is another.</p>
 
   <h3>On sessions unlike the training data</h3>
@@ -179,11 +179,11 @@
       <tr><th>situation</th><th>cross-entropy</th><th>Laya's method</th><th>one point if right</th><th>best possible accuracy</th></tr>
     </thead>
     <tbody>
-      <tr><td>like training</td><td>84&nbsp;% / 85&nbsp;%</td><td>84&nbsp;% / 85&nbsp;%</td><td>84&nbsp;% / 99&nbsp;%</td><td>85&nbsp;%</td></tr>
-      <tr><td>8 options</td><td>78&nbsp;% / 76&nbsp;%</td><td>78&nbsp;% / 77&nbsp;%</td><td>77&nbsp;% / 99&nbsp;%</td><td>78&nbsp;%</td></tr>
-      <tr><td>12 options</td><td>73&nbsp;% / 71&nbsp;%</td><td>73&nbsp;% / 70&nbsp;%</td><td>73&nbsp;% / 98&nbsp;%</td><td>73&nbsp;%</td></tr>
-      <tr><td>unreadable format</td><td>26&nbsp;% / 52&nbsp;%</td><td>27&nbsp;% / 50&nbsp;%</td><td>26&nbsp;% / 89&nbsp;%</td><td>25&nbsp;%</td></tr>
-      <tr><td>90&nbsp;% benign</td><td>86&nbsp;% / 69&nbsp;%</td><td>86&nbsp;% / 70&nbsp;%</td><td>86&nbsp;% / 99&nbsp;%</td><td>98&nbsp;%</td></tr>
+      <tr><td>like training</td><td>84% / 85%</td><td>84% / 85%</td><td>84% / 99%</td><td>85%</td></tr>
+      <tr><td>8 options</td><td>78% / 76%</td><td>78% / 77%</td><td>77% / 99%</td><td>78%</td></tr>
+      <tr><td>12 options</td><td>73% / 71%</td><td>73% / 70%</td><td>73% / 98%</td><td>73%</td></tr>
+      <tr><td>unreadable format</td><td>26% / 52%</td><td>27% / 50%</td><td>26% / 89%</td><td>25%</td></tr>
+      <tr><td>90% benign</td><td>86% / 69%</td><td>86% / 70%</td><td>86% / 99%</td><td>98%</td></tr>
     </tbody>
   </table>
 
@@ -193,24 +193,24 @@
   </figure>
 
   <p><strong>More options did no harm.</strong> I expected this to break calibration, and it did not. With 8 and 12 options, cross-entropy and Laya's method stay within three points of the truth. This design treats the options as an unordered list, so a longer list is nothing new to it.</p>
-  <p><strong>Input it cannot read breaks it completely.</strong> On the unreadable format, accuracy drops to 26&nbsp;%, which is what guessing gives, and confidence is 52&nbsp;%. The honest answer was 25&nbsp;%. The reward taught the model to be honest about sessions like the ones it saw. It has no way of noticing that these are different. The model trained with one point if right is 89&nbsp;% confident on the same input.</p>
-  <p><strong>A different mix of traffic breaks it the other way.</strong> When 90&nbsp;% of sessions are benign, a model that knew this would be right 98&nbsp;% of the time. These models are right 86&nbsp;% of the time and too <em>unsure</em>, at 69&nbsp;%. They learned from data where every class was equally common, so they keep suspecting attacks that are not there.</p>
+  <p><strong>Input it cannot read breaks it completely.</strong> On the unreadable format, accuracy drops to 26%, which is what guessing gives, and confidence is 52%. The honest answer was 25%. The reward taught the model to be honest about sessions like the ones it saw. It has no way of noticing that these are different. The model trained with one point if right is 89% confident on the same input.</p>
+  <p><strong>A different mix of traffic breaks it the other way.</strong> When 90% of sessions are benign, a model that knew this would be right 98% of the time. These models are right 86% of the time and too <em>unsure</em>, at 69%. They learned from data where every class was equally common, so they keep suspecting attacks that are not there.</p>
   <p>The second prediction holds, with one correction. Not every change matters. The ones that do are the ones that change what the evidence means.</p>
 
   <h3>What this does to an automatic rule</h3>
-  <p>Take the rule &ldquo;handle the session automatically when confidence is 90&nbsp;% or more, otherwise pass it to a person&rdquo;. The 90&nbsp;% is the <em>threshold</em>. For the model trained with cross-entropy:</p>
+  <p>Take the rule &ldquo;handle the session automatically when confidence is 90% or more, otherwise pass it to a person&rdquo;. The 90% is the <em>threshold</em>. For the model trained with cross-entropy:</p>
   <table>
     <thead>
       <tr><th>situation</th><th>handled automatically</th><th>of those, right</th></tr>
     </thead>
     <tbody>
-      <tr><td>like training, 64,000 training sessions</td><td>62&nbsp;%</td><td>98.6&nbsp;%</td></tr>
-      <tr><td>like training, 1,000 training sessions</td><td>90&nbsp;%</td><td>81&nbsp;%</td></tr>
-      <tr><td>unreadable format</td><td>3&nbsp;%</td><td>40&nbsp;%</td></tr>
-      <tr><td>90&nbsp;% benign</td><td>9&nbsp;%</td><td>84&nbsp;%</td></tr>
+      <tr><td>like training, 64,000 training sessions</td><td>62%</td><td>98.6%</td></tr>
+      <tr><td>like training, 1,000 training sessions</td><td>90%</td><td>81%</td></tr>
+      <tr><td>unreadable format</td><td>3%</td><td>40%</td></tr>
+      <tr><td>90% benign</td><td>9%</td><td>84%</td></tr>
     </tbody>
   </table>
-  <p>The first row is the promise kept: an ideal model would handle 62&nbsp;% at 98.7&nbsp;%, and this one matches it. The second row is the same design and the same reward with less data. It handles nine sessions in ten on its own and gets one in five of them wrong. In the last row the rule fails quietly in the opposite direction. It passes 91&nbsp;% of an almost entirely harmless queue to people, where an ideal model would have handled 95&nbsp;% of it automatically.</p>
+  <p>The first row is the promise kept: an ideal model would handle 62% at 98.7%, and this one matches it. The second row is the same design and the same reward with less data. It handles nine sessions in ten on its own and gets one in five of them wrong. In the last row the rule fails quietly in the opposite direction. It passes 91% of an almost entirely harmless queue to people, where an ideal model would have handled 95% of it automatically.</p>
 
   <h3>Can it be repaired afterwards?</h3>
   <p>The usual repair uses the temperature from the diagram. Take some examples with known answers that the model was not trained on, try different temperatures, and keep the one that makes confidence match accuracy. It is one number, and it cannot change which option the model picks.</p>
@@ -229,10 +229,10 @@
       <tr><td>cross-entropy, 1,000 training sessions, like training</td><td>0.198</td><td>0.017</td><td>7.8</td></tr>
       <tr><td>one point if right, 64,000 training sessions, like training</td><td>0.148</td><td>0.020</td><td>12.4</td></tr>
       <tr><td>cross-entropy, 64,000 training sessions, unreadable format</td><td>0.259</td><td>0.031</td><td>12.6</td></tr>
-      <tr><td>cross-entropy, 64,000 training sessions, 90&nbsp;% benign</td><td>0.195</td><td>0.061</td><td>0.6</td></tr>
+      <tr><td>cross-entropy, 64,000 training sessions, 90% benign</td><td>0.195</td><td>0.061</td><td>0.6</td></tr>
     </tbody>
   </table>
-  <p>One number repairs both over-confident models almost completely, including the one trained with the wrong reward. That model was ranking the options correctly all along and only its scale was off. On the unreadable format the repair turns the temperature up until every answer is close to 25&nbsp;%, which is honest and of no use. For the benign-heavy traffic it helps least, and accuracy stays at 86&nbsp;% where 98&nbsp;% was possible. A temperature cannot tell the model that most traffic is harmless.</p>
+  <p>One number repairs both over-confident models almost completely, including the one trained with the wrong reward. That model was ranking the options correctly all along and only its scale was off. On the unreadable format the repair turns the temperature up until every answer is close to 25%, which is honest and of no use. For the benign-heavy traffic it helps least, and accuracy stays at 86% where 98% was possible. A temperature cannot tell the model that most traffic is harmless.</p>
   <p>In every row, the repair needed examples with known answers from the very situation being repaired.</p>
 
   <h2>The same pattern in the real model</h2>
@@ -244,7 +244,7 @@
     <figcaption>Laya's own measurement, re-plotted from its result files. On the diagonal a model is calibrated; every dot is below it, so the model is more sure than it is right.</figcaption>
   </figure>
 
-  <p>On Khmer, the English version gets 0 of 100 right while being 71&nbsp;% sure on average. This is why Laya ships with a language check that runs before the model and sends non-English text to the multilingual version. The safeguard had to sit outside the model, because the model's own confidence gave no warning.</p>
+  <p>On Khmer, the English version gets 0 of 100 right while being 71% sure on average. This is why Laya ships with a language check that runs before the model and sends non-English text to the multilingual version. The safeguard had to sit outside the model, because the model's own confidence gave no warning.</p>
   <p>The repair has a counterpart too. Choosing a new temperature on separate examples, across 49 test sets, takes the English version's average calibration error from 0.466 to 0.081.</p>
 
   <figure>
@@ -253,7 +253,7 @@
   </figure>
 
   <p>A model whose error falls by four fifths when one number is changed was not made calibrated by its training. It behaves like my models trained on too little data: the ranking is sound and the scale is wrong.</p>
-  <p>One result differs. My model stayed calibrated with more options, and Laya's does not: a report in its repository shows a 0.85 threshold working with 3 options and failing with 20. The same report finds the cause in the temperature that Laya is released with for long option lists, 0.10, which makes every answer sound about ten times surer. So this is the repair step going wrong, not the design of the model.</p>
+  <p>One result differs. My model stayed calibrated with more options, and Laya's does not: a report in its repository shows a 0.85 threshold working with 3 options and failing with 20. The same report finds the cause in the temperature that Laya is released with for long option lists, 0.10, which scales every raw score up tenfold before softmax and makes every answer sound far surer than it is. So this is the repair step going wrong, not the design of the model.</p>
   <p>It is to the project's credit that all of this is in its own repository, much of it under a heading called &ldquo;Honest limits&rdquo;.</p>
 
   <h2>Conclusion</h2>
@@ -279,7 +279,7 @@
   <p>This is a toy. Sessions are a handful of independent events from a program I wrote, and my model is several thousand times smaller than Laya. The toy can show whether a reward produces calibration when everything else is kept the same. It cannot say how large these effects are in the real model reading real text.</p>
   <p>My version of Laya's method follows the author's written description, because the code that trained the released model is not public. The fine-tuning code that is public uses different settings and, notably, adds ordinary cross-entropy to the reward. If anything that makes the two methods more alike than I made them.</p>
   <p>All three rewards used the same training settings, chosen once and not tuned for each. With a fixed number of steps, the small training sets are seen many times over. Stopping training earlier would have reduced the over-confidence at 1,000 and 4,000 sessions, and it would have done so for every reward.</p>
-  <p>My unreadable format is harsher than a real unknown language, where some characters and word pieces are shared. Laya's numbers suggest the real case is no kinder: 0&nbsp;% on Khmer at 71&nbsp;% confidence.</p>
+  <p>My unreadable format is harsher than a real unknown language, where some characters and word pieces are shared. Laya's numbers suggest the real case is no kinder: 0% on Khmer at 71% confidence.</p>
   <p>The Laya figures are the project's own measurements, taken from its repository on 1 October 2026 at version 0.3.22. Some samples are small, 100 cases per language, and the project changes quickly. I have not run the real model, and that is the obvious next step.</p>
 
   <h2>Run it yourself</h2>
@@ -307,7 +307,7 @@ python make_figs.py              # the figures</code></pre>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span><a class="eml" href="/#contact" data-e="em.mp@gnitlusnoc.ia.rlv">Email me</a></span>
+    <span><a class="eml" href="/#contact" data-e="em.mp@gnitlusnoc.ia.rlv" data-keep>Email me</a></span>
     <span><a href="https://github.com/vlrmzz">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/vlrmzzz/">LinkedIn</a> &nbsp; <a href="https://x.com/vlraime">X</a></span>
   </div>
 </footer>

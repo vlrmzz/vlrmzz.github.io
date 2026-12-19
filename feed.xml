@@ -21,7 +21,7 @@
     <id>https://vlrmzz.github.io/writing/jev-agent-failures.html</id>
     <published>2026-10-06T00:00:00Z</published>
     <updated>2026-10-06T00:00:00Z</updated>
-    <summary>A benchmark of Jev, TypeSafe's decision model, on failed AI-agent runs: which step went wrong, which agent, which kind of failure. Measured on 257 human-labelled runs, against published results and against a frontier model, for $0.44 in total.</summary>
+    <summary>A benchmark of Jev, TypeSafe's decision model, on failed AI-agent runs: which step went wrong, which agent, which kind of failure. Measured on 257 human-labelled runs, against published results and against a frontier model, for $0.44 in Jev API calls.</summary>
   </entry>
   <entry>
     <title>Model calibration: when can you trust a model’s confidence?</title>

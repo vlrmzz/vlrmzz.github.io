@@ -253,40 +253,40 @@ success = run_tests(attempts[-1].code, visible + held_out)</code></pre>
   <p>GLM's large gain is mostly not about tests. GLM sometimes reasons until it reaches the output limit of 8,000 tokens and then writes no code at all: 57 of its 425 answers were empty. The loop repairs most of them by asking again, which any retry would do. In the plain harness, test feedback itself repaired 3 to 9 runs in 100.</p>
 
   <h3>Three runs, close up</h3>
-  <p><strong>A rule that no test checks.</strong> Haiku's evaluator passed all 5 visible tests on the first try, so the harness stopped. The held-out tests then failed on <code>-2^2</code>: it returned <code>4</code>, not <code>-4</code>. The prompt states this rule in words. That case failed in 16 of Haiku's 17 failed runs on this task, and the harness never found out.</p>
+  <p><strong>A rule that no test checks.</strong> Haiku's evaluator passed all 5 visible tests on the first try, so the harness stopped. The held-out tests then failed on <code>-2^2</code>: it returned <code>4</code>, not <code>-4</code>. The prompt states this rule in words. That case failed in 16 of Haiku's 17 failed runs on this task (across baseline and harness), and the harness never found out.</p>
   <p><strong>An empty answer.</strong> On the subsequence task, GLM's baseline was correct in 1 run of 10 and its harness in 10 of 10. In all 8 runs that the harness repaired, the first answer was empty, and the feedback was <code>No code block found in the reply.</code> No test was involved.</p>
   <p><strong>A wrong test written by the model.</strong> DeepSeek wrote 28 tests for the evaluator; 27 were right. The wrong one expected <code>2 ^ 1/2</code> to raise an error, as if it meant 2 to the power of one half. By the specification it is <code>(2^1)/2 = 1</code>, and the first code was correct. The loop &ldquo;fixed&rdquo; it to raise the error, and the change broke <code>2^64 / 2^62</code> in the held-out tests.</p>
 
   <h3>The model's own tests</h3>
-  <p>The self-written tests were mostly right: 96&nbsp;% of DeepSeek's 2,997 cases and of GLM's 1,746. But only about half of the test files were right in every case (34 of 72 usable files, and 35 of 65), and one wrong case keeps a loop going. Both models also wrote far more cases than the 10 to 25 I asked for, and often ran out of output tokens before the list was finished. Those runs fell back to the visible tests. The self-test harness cost about 4 times the baseline; the plain harness about 1.3 to 1.5 times.</p>
+  <p>The self-written tests were mostly right: 96% of DeepSeek's 2,997 cases and of GLM's 1,746. But only about half of the test files were right in every case (34 of 72 usable files, and 35 of 65), and one wrong case keeps a loop going. Both models also wrote far more cases than the 10 to 25 I asked for, and often ran out of output tokens before the list was finished. Those runs fell back to the visible tests. The self-test harness cost about 4 times the baseline; the plain harness about 1.3 to 1.5 times.</p>
 
   <h2>What this means if you build agents</h2>
   <ul class="plain">
-    <li><strong>Score the loop on tests it never sees.</strong> Its own pass rate said 90&nbsp;% where the truth was 48&nbsp;%. Keep a held-out set, even a small one, and report both numbers.</li>
+    <li><strong>Score the loop on tests it never sees.</strong> Its own pass rate said 90% where the truth was 48%. Keep a held-out set, even a small one, and report both numbers.</li>
     <li><strong>A loop can only fix what its tests check.</strong> A rule stated in the specification but not tested, like <code>-2^2</code>, stays broken. If something matters, turn it into a test.</li>
     <li><strong>Separate retry from repair.</strong> Before you credit the tests, add a plain retry for empty or cut-off answers and check the stop reason. Much of one model's gain was exactly that.</li>
     <li><strong>Let the model write tests, but do not trust them blindly.</strong> Ask for them from the specification, before the code. Expect a few to be wrong, tell the repair step that the specification wins, and cap the attempts. Watch for loops that rewrite code that was already correct.</li>
     <li><strong>Watch the output budget.</strong> A model that reasons can spend its whole limit thinking and return nothing.</li>
-    <li><strong>Price it.</strong> Here a plain loop added 30 to 50&nbsp;% to the cost, and a self-test loop multiplied it by about 4. That is worth it where a wrong answer is expensive.</li>
+    <li><strong>Price it.</strong> Here a plain loop added 30 to 50% to the cost, and a self-test loop multiplied it by about 4. That is worth it where a wrong answer is expensive.</li>
   </ul>
 
   <h3>What about frontier models?</h3>
   <p>These are small models on purpose: they fail often enough for a loop to have work. Frontier models reason before they answer, and that reasoning is already a check of its own. I saw this by accident. With Claude Code's default thinking on, Haiku's one-shot answers used about 15,000 output tokens for a reply of about 800, and its baseline passed 9 of 10 hard tasks in a pilot. With thinking off, it passed 8 of 20. For a model that reasons, the useful question is what the loop checks that the reasoning cannot: running the code, and behaviour that no visible test covers.</p>
 
   <h2>How I got here</h2>
-  <p>The first version could not answer the question. On ten textbook tasks, Haiku passed 29 of 30 runs at once, so there was nothing to fix. It was also thinking in secret, as above. And the loop saw every test with its expected value, so a repair could copy the answer. The harder tasks, thinking switched off and the held-out tests came from those three problems. One GLM run also crashed at run 231 of 300 on a dropped connection and wrote nothing; I ran it again. Its log shows the same gains at a lower level: 37&nbsp;% for the baseline, 57&nbsp;% and 64&nbsp;% for the loops.</p>
+  <p>The first version could not answer the question. On ten textbook tasks, Haiku passed 29 of 30 runs at once, so there was nothing to fix. It was also thinking in secret, as above. And the loop saw every test with its expected value, so a repair could copy the answer. The harder tasks, thinking switched off and the held-out tests came from those three problems. One GLM run also crashed at run 231 of 300 on a dropped connection and wrote nothing; I ran it again. Its log shows the same gains at a lower level: 37% for the baseline, 57% and 64% for the loops.</p>
 
   <h2>Choices and trade-offs</h2>
   <ul class="plain">
     <li><strong>One message per attempt, not a chat.</strong> Each repair prompt holds the task, the last code and the test output. That is the same for every model and easy to log, but the model does not see its earlier reasoning.</li>
     <li><strong>The model's tests see no code.</strong> Otherwise it tests what the code does, not what the specification says. The price: the tests are blind to the code's weak points.</li>
-    <li><strong>At most 3 attempts.</strong> The third attempt added 0 to 4 points, except in DeepSeek's self-test loop, which went from 77&nbsp;% to 87&nbsp;% on it.</li>
+    <li><strong>At most 3 attempts.</strong> The third attempt added 0 to 4 points, except in DeepSeek's self-test loop, which went from 77% to 87% on it.</li>
     <li><strong>8,000 output tokens.</strong> Enough for every task, but not for a model that reasons at length. A higher limit would have raised GLM's baseline and shrunk its loop gains.</li>
     <li><strong>Temperature 0.2 and a $2 cap.</strong> The runner stops when the reported cost reaches a limit and keeps only whole repeats. Through the Claude Code command line, temperature cannot be set.</li>
   </ul>
 
   <h2>Conclusion</h2>
-  <p>Two expectations held and one held in part. A loop over a few given tests helped less than the claim says: within noise for two models, and for the third mostly through retries. Writing its own tests first was the best loop for DeepSeek and as good as the plain loop for GLM, at about 4 times the cost. And every loop stopped, in 8 to 42 runs in 100, with its tests passing and the code wrong.</p>
+  <p>Two expectations held and one held in part. A loop over a few given tests helped less than the claim says: within noise for two models, and for the third mostly through retries. Writing its own tests first was the best loop for DeepSeek and as good as the plain loop for GLM, at about 4 times the cost. And every loop stopped, in 10 to 42 runs in 100, with its tests passing and the code wrong.</p>
   <p>So the claim holds in a weaker form. A verification loop helps about as much as its checks cover. Measure it on tests it never sees, or its own success rate will tell you what you want to hear.</p>
 
   <h2>Limitations</h2>
@@ -317,7 +317,7 @@ python run.py --summarize hard_models/deepseek-v4.1-flash</code></pre>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span><a class="eml" href="/#contact" data-e="em.mp@gnitlusnoc.ia.rlv">Email me</a></span>
+    <span><a class="eml" href="/#contact" data-e="em.mp@gnitlusnoc.ia.rlv" data-keep>Email me</a></span>
     <span><a href="https://github.com/vlrmzz">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/vlrmzzz/">LinkedIn</a> &nbsp; <a href="https://x.com/vlraime">X</a></span>
   </div>
 </footer>

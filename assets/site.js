@@ -21,7 +21,7 @@
     });
   });
 
-  // The CV shows the address in full on paper and in the PDF, and only there.
+  // Reveal full email addresses on print when requested.
   var printed = document.querySelectorAll('a.eml[data-print]');
   function reveal() { printed.forEach(function (a) { a.dataset.label = a.textContent; a.textContent = address(a); }); }
   function hide() { printed.forEach(function (a) { if (a.dataset.label) a.textContent = a.dataset.label; }); }
