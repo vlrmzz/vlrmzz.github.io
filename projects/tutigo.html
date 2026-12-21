@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/favicon.ico">
+<title>Tutigo – Vlr Mzz</title>
+<meta name="description" content="Tutigo (tutigo.app): an AI tutor for children ages 4 to 12 in reading, writing and maths. The curriculum, mastery and discipline rules live in code outside the model.">
+<link rel="canonical" href="https://vlrmzz.github.io/projects/tutigo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vlr Mzz">
+<meta property="og:title" content="Tutigo">
+<meta property="og:description" content="Tutigo (tutigo.app): an AI tutor for children ages 4 to 12 in reading, writing and maths. The curriculum, mastery and discipline rules live in code outside the model.">
+<meta property="og:url" content="https://vlrmzz.github.io/projects/tutigo.html">
+<meta property="og:image" content="https://vlrmzz.github.io/img/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@vlraime">
+<link rel="alternate" type="application/atom+xml" title="Vlr Mzz: writing" href="/feed.xml">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="/">Vlr Mzz</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/work/">Work</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/writing/">Writing</a>
+      <a href="/radar/">Radar</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <h1 class="page-title">Tutigo</h1>
+  <p class="lede">An AI tutor that teaches children ages 4 to 12 reading, writing and maths, one on one, by voice and on an interactive board. I built it as a real platform rather than a demo, because the interesting engineering is everything around the model.</p>
+  <dl class="facts">
+    <dt>Status</dt><dd>My own product, at <a href="https://tutigo.app">tutigo.app</a></dd>
+    <dt>Stack</dt><dd>TypeScript, React, Hono, SQLite (Drizzle), Zod; Python and Pipecat for live voice; PWA and Capacitor for mobile</dd>
+    <dt>Methods</dt><dd>Tool-calling agents, guarded voice and vision, deterministic curriculum engine, independent safety checks</dd>
+  </dl>
+
+  <h2>The problem</h2>
+  <p>A good private tutor does something that a worksheet cannot. The tutor watches the child work, spots the exact step that confuses them, and adjusts the next problem. Most educational software hands out a fixed sequence and marks answers right or wrong.</p>
+  <p>A language model can hold a warm, patient conversation. On its own, though, it is a poor teacher:</p>
+  <ul class="plain">
+    <li>It drifts off the curriculum, repeats the same kind of exercise, or moves on too early.</li>
+    <li>It praises guesses and inflates progress unless mastery is measured outside the prompt.</li>
+    <li>It can say one thing aloud, show another on the board, or invent a mistake when reading a child's handwriting.</li>
+    <li>Prompt rules alone are fragile. When you stack ten rules in a system prompt, they quietly cancel each other out.</li>
+  </ul>
+
+  <h2>What I built</h2>
+  <p>Tutigo splits the job cleanly: <strong>the platform owns what to teach and enforces the rules; the model owns how to explain and converse.</strong></p>
+  <p>At the centre is a pure TypeScript engine with no input or output at all. It holds:</p>
+  <ul class="plain">
+    <li><strong>A skill graph of 170 nodes across 43 islands</strong> — 84 in maths, 56 in reading and 30 in writing, from early phonics and counting to fractions, ratios and essays.</li>
+    <li><strong>Placement as a search over the graph.</strong> A child's first session in a subject runs 5 to 8 quick probes. A right answer settles prerequisites; a wrong one settles dependants. Age sets the interface band (4 bands from ages 4–5 up to 11–12), never the content ceiling.</li>
+    <li><strong>Windowed mastery and spaced retrieval.</strong> The engine tracks independent attempts, walks the prerequisite frontier, and schedules due reviews as warm-ups.</li>
+    <li><strong>Activity recipes.</strong> Asking a model for variety usually gives new words around the same drill. Each skill lists several activity shapes (model first, story, quiz the buddy, make it, spot the bug, lightning) and the server rotates them.</li>
+  </ul>
+  <figure>
+    <svg class="diagram" viewBox="0 0 760 310" role="img" aria-label="The child speaks, types or draws on the board. Two voice transports reach one shared tool runtime with validation, discipline rules, safety and ink checks, which is the only path to the pure core engine." xmlns="http://www.w3.org/2000/svg" font-size="13">
+      <defs><marker id="tutigo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="24" y="30" font-size="15" font-weight="600" fill="var(--ink)">One contract between the model, the board and the teaching engine</text>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.25">
+        <rect x="20" y="114" width="124" height="64" rx="8"/>
+        <path d="M144 134H168V88H190" marker-end="url(#tutigo-arrow)"/>
+        <path d="M144 158H168V204H190" marker-end="url(#tutigo-arrow)"/>
+        <rect x="192" y="58" width="176" height="60" rx="8"/>
+        <rect x="192" y="174" width="176" height="60" rx="8"/>
+        <path d="M368 88H396V134H422" marker-end="url(#tutigo-arrow)"/>
+        <path d="M368 204H396V158H422" marker-end="url(#tutigo-arrow)"/>
+        <rect x="424" y="96" width="154" height="100" rx="8" fill="var(--soft)"/>
+        <path d="M578 146H606" marker-end="url(#tutigo-arrow)" marker-start="url(#tutigo-arrow)"/>
+      </g>
+      <rect x="608" y="88" width="132" height="116" rx="8" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-width="2"/>
+      <g fill="var(--ink)" text-anchor="middle">
+        <text x="82" y="140" font-weight="600">the child</text>
+        <text x="82" y="158" font-size="11.5" fill="var(--muted)">speaks, taps,</text>
+        <text x="82" y="172" font-size="11.5" fill="var(--muted)">types, draws</text>
+        <text x="280" y="82" font-weight="600">streaming cascade</text>
+        <text x="280" y="100" font-size="11.5" fill="var(--muted)">listen → tutor → speak</text>
+        <text x="280" y="198" font-weight="600">live voice (WebRTC)</text>
+        <text x="280" y="216" font-size="11.5" fill="var(--muted)">Python + Pipecat agent</text>
+        <text x="501" y="122" font-weight="600">tool runtime</text>
+        <text x="501" y="141" font-size="11.5" fill="var(--muted)">Zod contracts</text>
+        <text x="501" y="157" font-size="11.5" fill="var(--muted)">discipline guards</text>
+        <text x="501" y="173" font-size="11.5" fill="var(--muted)">safety &amp; ink checks</text>
+        <text x="674" y="114" font-weight="600">core engine</text>
+        <text x="674" y="133" font-size="11.5" fill="var(--muted)">170 skills,</text>
+        <text x="674" y="149" font-size="11.5" fill="var(--muted)">mastery, placement,</text>
+        <text x="674" y="165" font-size="11.5" fill="var(--muted)">spaced review,</text>
+        <text x="674" y="181" font-size="11.5" fill="var(--muted)">activity recipes</text>
+      </g>
+      <text x="24" y="286" font-size="11" fill="var(--muted)">The model reaches the curriculum only through validated tools. The core has no I/O and is unit-tested without a model.</text>
+    </svg>
+    <figcaption>Both voice transports share one tool runtime and one pure core engine, so the teaching rules stay identical.</figcaption>
+  </figure>
+
+  <p>Around the core, several guardrails keep the agent trustworthy in front of a child:</p>
+  <ul class="plain">
+    <li><strong>Discipline in tool results, not only prompts.</strong> Every tool call is validated with Zod at the boundary. The runtime refuses what a tutor must not do — logging an answer the child never gave (it must quote the child's actual words or board action), logging twice, changing the board twice in one turn, ending mid-activity, or showing the wrong scaffold — and returns a structured error the model can correct.</li>
+    <li><strong>The model storyboards; it never draws raw UI.</strong> Interactive boards are composed from a validated catalogue of manipulatives: ten-frames, colour-coded base-ten blocks with pointing annotations, number lines, fraction bars, balance scales, letter tiles, read-aloud sentence stages, and walkable 2D finale adventures.</li>
+    <li><strong>Guarded voice and verified ink vision.</strong> Voice output is checked against the line the model wrote so speech never drifts from the text on screen. Drawings and scratch-paper working go through a single vision call and are discarded straight away; when the child writes a sum, the platform computes the arithmetic itself and overrules any invented error step.</li>
+    <li><strong>Independent safety and family controls.</strong> Every tutor sentence passes an independent moderation and small-model safety check. Multi-family isolation, a parental consent gate, cost caps, transparent session notes that parents can read or delete in full, and zero dark patterns (no streaks, virtual currency, or leaderboards).</li>
+    <li><strong>A full scripted mode with no API keys.</strong> Without a key, or when a parent turns external AI off, a deterministic scripted tutor and local voice run the entire platform end to end — useful for testing, CI and offline demos.</li>
+  </ul>
+
+  <h2>What I learned</h2>
+  <ul class="plain">
+    <li><strong>Enforce agent discipline at the tool boundary.</strong> Prompt rules degrade as prompts grow. Refusing invalid actions in the tool runtime — and telling the model why in the tool result — is far more reliable.</li>
+    <li><strong>Keep domain logic pure and I/O-free.</strong> Because the curriculum, placement search, mastery math and answer matching are pure functions, they run in milliseconds in unit tests and behave identically every time.</li>
+    <li><strong>Never trust a model to grade arithmetic or read its own board.</strong> Computing sums in code, validating widget schemas before rendering, and checking spoken audio against written text catch failures that a prompt cannot.</li>
+    <li><strong>Two voice transports need one source of truth.</strong> Streaming cascade and live WebRTC behave very differently in latency and turn-taking; putting all state and rules in one shared runtime stopped them from diverging.</li>
+    <li><strong>Build the zero-key path early.</strong> A real scripted mock tutor made every screen, widget and persistence rule testable without paying for tokens or fighting model nondeterminism.</li>
+  </ul>
+
+  <p class="back"><a href="/projects/">Back to projects</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span><a class="eml" href="/#contact" data-e="em.mp@gnitlusnoc.ia.rlv" data-keep>Email me</a></span>
+    <span><a href="https://github.com/vlrmzz">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/vlrmzzz/">LinkedIn</a> &nbsp; <a href="https://x.com/vlraime">X</a></span>
+  </div>
+</footer>
+</body>
+</html>

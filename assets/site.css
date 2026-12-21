@@ -80,7 +80,6 @@ p { margin: 0 0 1rem; }
 .entries .meta { font-family: var(--mono); font-size: 0.7188rem; color: var(--accent); background: var(--accent-soft); padding: 0.22rem 0.55rem; border-radius: 4px; display: inline-block; }
 .entries .meta a { color: inherit; }
 .meta { color: var(--muted); font-size: 0.9rem; }
-.also { color: var(--muted); font-size: 0.9875rem; }
 
 
 /* long-form pages */
